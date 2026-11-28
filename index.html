@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana &amp; Luis · Nuestra boda</title>
+
+<!-- Vista previa al compartir por WhatsApp: editar por cliente.
+     og:image debe ser una URL completa (ej. https://eventia.mx/ana-y-luis/portada.jpg) -->
+<meta name="description" content="Estás invitado a la boda de Ana y Luis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ana &amp; Luis · Nuestra boda">
+<meta property="og:description" content="Abre tu invitación y acompáñanos en este día tan especial.">
+<meta property="og:image" content="">
+<meta name="theme-color" content="#1E2A44">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --noche:#1E2A44; --noche2:#2D3D63; --dorado:#C4A25A; --dorado-osc:#8A7440;
+  --crema:#F7F1E6; --crema2:#EFE5D2; --acento:#E3C4BD; --tinta:#2A2A33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;overflow-wrap:anywhere}
+img,iframe{max-width:100%}
+
+/* ---------- Intro: sobre ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--noche);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;cursor:pointer;transition:opacity .9s ease,visibility .9s;-webkit-tap-highlight-color:transparent;padding:20px}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.brand{position:absolute;top:calc(24px + env(safe-area-inset-top));font:500 .75rem 'Jost',sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--dorado);opacity:.8}
+.env{position:relative;width:min(84vw,360px,max(220px,calc((100vh - 190px) * 1.5)));width:min(84vw,360px,max(220px,calc((100svh - 190px) * 1.5)));aspect-ratio:3/2;perspective:900px;margin-top:40px}
+.env>*{position:absolute}
+.env-back{inset:0;background:#E2D3B6;border-radius:4px}
+.env-card{left:7%;right:7%;top:8%;height:84%;background:#FFF9EE;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;box-shadow:0 1px 8px rgba(0,0,0,.18);transition:transform 1s ease .55s;border:1px solid #E6D6B5;padding:0 6px}
+.env-card small{font:500 .6rem 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado-osc)}
+.env-card strong{font:500 clamp(1.3rem,6.5vw,2rem)/1.1 'Cormorant Garamond',serif;color:var(--noche);margin-top:6px;overflow-wrap:anywhere}
+.env-front{inset:0;background:#F1E8D6;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);z-index:3;border-radius:4px}
+.env-flap{left:0;right:0;top:0;height:60%;background:#E9DDC4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:4;transition:transform .9s ease,z-index 0s .45s}
+.seal{left:50%;top:60%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--dorado);color:var(--noche);display:grid;place-items:center;font:600 30px/1 'Cormorant Garamond',serif;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .4s,transform .4s}
+.env.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env.open .env-card{transform:translateY(-64%)}
+.env.open .seal{opacity:0;transform:scale(.5)}
+.hint{color:var(--crema);font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;text-align:center;animation:pulse 2s ease-in-out infinite}
+.env.open~.hint{opacity:0;animation:none}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ---------- Portada ---------- */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 26px;color:var(--crema);background:var(--noche) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(30,42,68,.6)}
+.hero::after{content:"";position:absolute;inset:14px;border:1px solid rgba(196,162,90,.55);pointer-events:none}
+.hero>*{position:relative;opacity:0}
+body.ready .hero>*{animation:up 1s ease both}
+body.ready .hero>*:nth-child(2){animation-delay:.2s}
+body.ready .hero>*:nth-child(3){animation-delay:.4s}
+body.ready .hero>*:nth-child(4){animation-delay:.6s}
+body.ready .hero>*:nth-child(5){animation-delay:.8s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.et{font-size:.8rem;letter-spacing:.38em;text-transform:uppercase;color:var(--dorado)}
+.hero h1{font-size:clamp(2.7rem,14.5vw,5.8rem);line-height:1.04;margin:20px 0 22px;font-weight:400}
+.frase{max-width:420px;font-size:1.02rem;opacity:.92}
+.fecha{margin-top:26px;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+.flecha{margin-top:40px;height:30px}
+.flecha i{display:block;width:14px;height:14px;margin:0 auto;border-right:2px solid var(--dorado);border-bottom:2px solid var(--dorado);transform:rotate(45deg);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(8px) rotate(45deg)}}
+
+/* ---------- Secciones ---------- */
+.sec{padding:72px 20px;text-align:center}
+.sec.alt{background:var(--crema2)}
+.wrap{max-width:640px;margin:0 auto}
+.sec h2{font-size:2.2rem;color:var(--noche);line-height:1.15}
+.orn{width:60px;height:1px;background:var(--dorado);margin:16px auto 28px;position:relative}
+.orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--dorado);transform:translateX(-50%) rotate(45deg)}
+.sec p{color:#4A4A55;overflow-wrap:anywhere}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+.cd{display:flex;gap:8px;justify-content:center}
+.cd div{flex:1 1 0;min-width:0;max-width:92px;padding:14px 4px 10px;background:var(--noche);color:var(--crema);border-radius:8px}
+.cd b{display:block;font:500 clamp(1.6rem,8vw,2.2rem)/1 'Cormorant Garamond',serif;color:var(--dorado)}
+.cd span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.cd .cd-msg{max-width:none;background:none;padding:0;font:500 1.8rem 'Cormorant Garamond',serif;color:var(--noche)}
+
+.card{background:#fff;border:1px solid #E6DAC3;border-radius:12px;padding:26px 18px;margin-top:22px;box-shadow:0 8px 24px rgba(30,42,68,.07)}
+.card h3{font-size:1.7rem;color:var(--noche)}
+.hora{color:var(--dorado-osc);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:4px 0 8px}
+.card iframe{width:100%;height:210px;border:0;border-radius:8px;margin-top:18px;background:var(--crema2)}
+.btn{display:inline-block;margin-top:16px;padding:13px 24px;min-height:46px;border-radius:999px;border:1px solid var(--noche);background:transparent;color:var(--noche);font:500 .95rem 'Jost',sans-serif;letter-spacing:.05em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.fill{background:var(--noche);color:var(--crema)}
+.btn.gold{background:var(--dorado);border-color:var(--dorado);color:var(--noche)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.dress{font:500 2.4rem 'Cormorant Garamond',serif;color:var(--noche);overflow-wrap:anywhere}
+.chip{display:inline-block;margin:6px;padding:13px 26px;border-radius:999px;background:var(--acento);color:var(--noche);font-weight:500;text-decoration:none;letter-spacing:.05em}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+
+.hist{max-width:520px;margin:0 auto;font-size:1.08rem}
+.it{list-style:none;max-width:420px;margin:0 auto;text-align:left}
+.it li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #DCCDAE}
+.it b{min-width:88px;color:var(--dorado-osc);font-weight:500}
+
+form{max-width:420px;margin:0 auto;text-align:left}
+label{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado-osc);margin:14px 0 6px}
+input,select{width:100%;padding:14px;border-radius:8px;border:1px solid #D9CBAA;background:#fff;font:400 16px 'Jost',sans-serif;color:var(--tinta)}
+input:focus,select:focus{outline:2px solid var(--dorado);outline-offset:1px}
+form .btns{margin-top:10px}
+.limite{margin-top:18px;font-size:.9rem}
+
+footer{background:var(--noche);color:var(--crema);text-align:center;padding:42px 20px calc(42px + env(safe-area-inset-bottom));font-size:.85rem;letter-spacing:.1em}
+footer a{color:var(--dorado);text-decoration:none}
+footer .ft{font:500 1.8rem 'Cormorant Garamond',serif;color:var(--crema);letter-spacing:.04em;margin-bottom:6px;overflow-wrap:anywhere}
+
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--dorado);background:var(--noche);color:var(--dorado);font-size:20px;cursor:pointer;display:none;place-items:center;-webkit-tap-highlight-color:transparent}
+#music.show{display:grid}
+#music.off{opacity:.55}
+#music.off::after{content:"";position:absolute;width:26px;height:2px;background:var(--dorado);transform:rotate(-45deg)}
+
+@media (max-width:380px){
+  .sec{padding:60px 16px}
+  .sec h2{font-size:1.9rem}
+  .card{padding:22px 14px}
+  .card iframe{height:190px}
+  .btn{padding:12px 20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01s !important;animation:none !important}
+  .reveal,.hero>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro" role="button" tabindex="0" aria-label="Abrir invitación">
+  <div class="brand">Eventia</div>
+  <div class="env" id="env">
+    <div class="env-back"></div>
+    <div class="env-card"><small>Estás invitado</small><strong id="cardNombres"></strong></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal">E</div>
+  </div>
+  <div class="hint">Toca para abrir</div>
+</div>
+
+<main id="inv"></main>
+
+<button id="music" aria-label="Activar o silenciar música">&#9834;</button>
+
+<script>
+/* ==========================================================================
+   EVENTIA · DATOS DE LA INVITACIÓN
+   Para cada cliente nuevo: copia este archivo y edita SOLO este bloque
+   (y los textos de vista previa en la cabecera: title y og:*).
+   ========================================================================== */
+window.INVITACION = {
+  paquete: "basico",                         // "basico" | "plus" | "premium" (informativo)
+
+  // ---- Portada ----
+  evento: "la boda de Ana y Luis",           // se usa en el mensaje de WhatsApp
+  etiqueta: "Nos casamos",
+  nombres: "Ana & Luis",
+  frase: "Con la bendición de nuestras familias, te invitamos a celebrar el día más especial de nuestras vidas.",
+  portada: "",                               // foto de fondo (ej. "img/portada.jpg"); vacío = azul noche
+
+  // ---- Fecha ----
+  fechaISO: "2027-04-17T17:00:00-06:00",     // fecha y hora de inicio con zona horaria
+  zonaHoraria: "America/Mexico_City",
+  duracionHoras: 7,                          // para "Agregar al calendario"
+
+  // ---- Estilo ----
+  colorAcento: "#E3C4BD",                    // rosa palo #E3C4BD · salvia #9BAA94
+
+  // ---- Música (Plus y Premium) ----
+  // Pon el archivo en la carpeta audio/. Vacío = sin música.
+  // Usa música con licencia o libre de derechos para invitaciones que vendas.
+  musica: "audio/cancion.mp3",
+
+  // ---- Lugares ----
+  // mapaUrl: opcional, link de Google Maps; si está vacío se busca por dirección
+  eventos: [
+    {
+      titulo: "Ceremonia religiosa",
+      lugar: "Parroquia de San José",
+      hora: "5:00 p.m.",
+      direccion: "Av. Reforma 123, Centro, Puebla, Pue.",
+      mapaUrl: ""
+    },
+    {
+      titulo: "Recepción",
+      lugar: "Jardín Las Palmas",
+      hora: "7:30 p.m.",
+      direccion: "Camino Real a Cholula 456, San Andrés Cholula, Pue.",
+      mapaUrl: ""
+    }
+  ],
+
+  // ---- Código de vestimenta ----
+  dressCode: { titulo: "Formal", nota: "Reservamos el color blanco para la novia." },
+
+  // ---- Mesa de regalos ----
+  regalos: {
+    texto: "Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, aquí encontrarás nuestras opciones.",
+    opciones: [
+      { nombre: "Liverpool", url: "https://www.liverpool.com.mx" },
+      { nombre: "Amazon", url: "https://www.amazon.com.mx" }
+    ],
+    nota: ""                                 // ej. "También agradecemos lluvia de sobres"
+  },
+
+  // ---- Galería (Básico: hasta 3 · Plus/Premium: hasta 10) ----
+  fotos: [],                                 // ej. ["img/1.jpg", "img/2.jpg", "img/3.jpg"]
+
+  // ---- Secciones extra (Plus y Premium) ----
+  historia: "",
+  itinerario: [],                            // ej. [{ hora: "5:00 p.m.", texto: "Ceremonia" }]
+
+  // ---- Confirmación de asistencia ----
+  whatsapp: "522221234567",                  // con lada de país, sin + ni espacios
+  maxInvitados: 4,
+  fechaLimite: "1 de abril"                  // vacío para no mostrarla
+};
+</script>
+
+<script>
+(function(){
+  var I = window.INVITACION || {};
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+  /* ---------- 1) Sobre y música: lo primero, para que SIEMPRE funcione ---------- */
+  var intro = $('#intro'), env = $('#env'), mbtn = $('#music'), abierto = false, audio = null;
+  try { $('#cardNombres').textContent = I.nombres || ''; } catch(e){}
+
+  if(I.musica){
+    audio = new Audio(); audio.loop = true; audio.preload = 'auto'; audio.setAttribute('playsinline','');
+    audio.addEventListener('error', function(){ mbtn.classList.remove('show'); });
+    audio.src = I.musica;
+    mbtn.classList.add('show');
+    mbtn.addEventListener('click', function(){
+      if(audio.paused){ audio.play().catch(function(){}); mbtn.classList.remove('off'); }
+      else { audio.pause(); mbtn.classList.add('off'); }
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(!audio || !abierto || mbtn.classList.contains('off')) return;
+      if(document.hidden) audio.pause(); else audio.play().catch(function(){});
+    });
+  }
+
+  function abrir(){
+    if(abierto) return; abierto = true;
+    env.classList.add('open');
+    if(audio){
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ mbtn.classList.add('off'); });
+    }
+    setTimeout(function(){
+      intro.classList.add('done');
+      document.body.classList.remove('locked');
+      document.body.classList.add('ready');
+      window.scrollTo(0,0);
+    }, 2100);
+    setTimeout(function(){ intro.style.display = 'none'; }, 3200);
+  }
+  intro.addEventListener('click', abrir);
+  intro.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); abrir(); } });
+  window.eventiaAudio = audio;
+
+  /* ---------- 2) Contenido de la invitación ---------- */
+  try {
+    var tz = I.zonaHoraria || 'America/Mexico_City';
+    var fecha = new Date(I.fechaISO);
+    var fechaOk = !isNaN(fecha.getTime());
+    var fechaLarga = fechaOk ? fecha.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}) : '';
+    var fechaCorta = fechaOk ? fecha.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric',timeZone:tz}) : '';
+
+    if(I.colorAcento) document.documentElement.style.setProperty('--acento', I.colorAcento);
+
+    var mapaBusqueda = function(e){ return e.mapaUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.direccion||'')); };
+    var mapaEmbed = function(e){ return 'https://maps.google.com/maps?q=' + encodeURIComponent(e.direccion||'') + '&z=15&output=embed'; };
+
+    var calendarLink = function(){
+      var fin = new Date(fecha.getTime() + (I.duracionHoras||6)*3600000);
+      var f = function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,'')};
+      var lugar = (I.eventos && I.eventos[0]) ? (I.eventos[0].lugar + ', ' + I.eventos[0].direccion) : '';
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(I.nombres||'Evento') +
+        '&dates=' + f(fecha) + '/' + f(fin) + '&location=' + encodeURIComponent(lugar);
+    };
+
+    var h = '';
+
+    h += '<section class="hero"' + (I.portada ? ' style="background-image:url(\'' + esc(I.portada) + '\')"' : '') + '>' +
+         '<div class="et">' + esc(I.etiqueta) + '</div>' +
+         '<h1>' + esc(I.nombres) + '</h1>' +
+         '<p class="frase">' + esc(I.frase) + '</p>' +
+         '<div class="fecha">' + esc(fechaCorta) + '</div>' +
+         '<div class="flecha" aria-hidden="true"><i></i></div></section>';
+
+    if(fechaOk){
+      h += '<section class="sec"><div class="wrap reveal"><h2>Falta poco</h2><div class="orn"></div>' +
+           '<div class="cd" id="cd"></div>' +
+           '<a class="btn fill" target="_blank" rel="noopener" href="' + esc(calendarLink()) + '">Agregar al calendario</a></div></section>';
+    }
+
+    if(I.historia){
+      h += '<section class="sec alt"><div class="wrap reveal"><h2>Nuestra historia</h2><div class="orn"></div><p class="hist">' + esc(I.historia) + '</p></div></section>';
+    }
+
+    var eventos = I.eventos || [];
+    h += '<section class="sec alt"><div class="wrap"><div class="reveal"><h2>Dónde y cuándo</h2><div class="orn"></div><p>' + esc(fechaLarga) + '</p></div>';
+    eventos.forEach(function(e){
+      h += '<div class="card reveal"><h3>' + esc(e.titulo) + '</h3><div class="hora">' + esc(e.hora) + '</div>' +
+           '<p><strong>' + esc(e.lugar) + '</strong><br>' + esc(e.direccion) + '</p>' +
+           '<iframe loading="lazy" title="Mapa: ' + esc(e.lugar) + '" referrerpolicy="no-referrer-when-downgrade" src="' + esc(mapaEmbed(e)) + '"></iframe>' +
+           '<a class="btn fill" target="_blank" rel="noopener" href="' + esc(mapaBusqueda(e)) + '">Cómo llegar</a></div>';
+    });
+    h += '</div></section>';
+
+    if(I.itinerario && I.itinerario.length){
+      h += '<section class="sec"><div class="wrap reveal"><h2>Itinerario</h2><div class="orn"></div><ul class="it">' +
+        I.itinerario.map(function(x){return '<li><b>' + esc(x.hora) + '</b><span>' + esc(x.texto) + '</span></li>'}).join('') +
+        '</ul></div></section>';
+    }
+
+    if(I.dressCode){
+      h += '<section class="sec"><div class="wrap reveal"><h2>Código de vestimenta</h2><div class="orn"></div>' +
+           '<div class="dress">' + esc(I.dressCode.titulo) + '</div>' +
+           (I.dressCode.nota ? '<p style="margin-top:8px">' + esc(I.dressCode.nota) + '</p>' : '') + '</div></section>';
+    }
+
+    if(I.regalos){
+      var ops = (I.regalos.opciones||[]).filter(function(o){return o.url});
+      h += '<section class="sec alt"><div class="wrap reveal"><h2>Mesa de regalos</h2><div class="orn"></div>' +
+           '<p>' + esc(I.regalos.texto) + '</p><div style="margin-top:16px">' +
+           ops.map(function(o){return '<a class="chip" target="_blank" rel="noopener" href="' + esc(o.url) + '">' + esc(o.nombre) + '</a>'}).join('') +
+           '</div>' + (I.regalos.nota ? '<p style="margin-top:14px">' + esc(I.regalos.nota) + '</p>' : '') + '</div></section>';
+    }
+
+    if(I.fotos && I.fotos.length){
+      h += '<section class="sec"><div class="wrap reveal"><h2>Galería</h2><div class="orn"></div><div class="gal">' +
+        I.fotos.map(function(f,i){return '<img loading="lazy" src="' + esc(f) + '" alt="Foto ' + (i+1) + ' de ' + esc(I.nombres) + '">'}).join('') +
+        '</div></div></section>';
+    }
+
+    var max = I.maxInvitados || 4, opts = '';
+    for(var n=1;n<=max;n++){ opts += '<option value="' + n + '">' + n + (n===1?' persona':' personas') + '</option>'; }
+    h += '<section class="sec alt"><div class="wrap reveal"><h2>Confirma tu asistencia</h2><div class="orn"></div>' +
+         '<form id="rsvp" novalidate><label for="nom">Tu nombre</label><input id="nom" autocomplete="name" placeholder="Nombre y apellido" required>' +
+         '<label for="num">¿Cuántos asistirán?</label><select id="num">' + opts + '</select>' +
+         '<div class="btns"><button type="button" class="btn gold" data-r="si">Sí asistiré</button><button type="button" class="btn" data-r="no">No podré asistir</button></div></form>' +
+         (I.fechaLimite ? '<p class="limite">Por favor confirma antes del ' + esc(I.fechaLimite) + '.</p>' : '') +
+         '</div></section>';
+
+    h += '<footer><div class="ft">' + esc(I.nombres) + '</div><div>' + esc(fechaCorta) + '</div>' +
+         '<p style="margin-top:22px;opacity:.75">Invitación creada con <a href="https://eventia.mx" target="_blank" rel="noopener">Eventia</a></p></footer>';
+
+    $('#inv').innerHTML = h;
+
+    /* Cuenta regresiva */
+    var cd = $('#cd');
+    if(cd){
+      var tick = function(){
+        var d = fecha - new Date();
+        if(d <= 0){ cd.innerHTML = '<div class="cd-msg">¡Hoy es el gran día!</div>'; return false; }
+        var dias = Math.floor(d/864e5), hrs = Math.floor(d%864e5/36e5), min = Math.floor(d%36e5/6e4), seg = Math.floor(d%6e4/1e3);
+        cd.innerHTML = [[dias,'Días'],[hrs,'Horas'],[min,'Min'],[seg,'Seg']].map(function(x){return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'}).join('');
+        return true;
+      };
+      if(tick()) setInterval(tick, 1000);
+    }
+
+    /* Aparición al hacer scroll */
+    var els = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    } else { els.forEach(function(el){el.classList.add('in')}); }
+
+    /* Confirmación por WhatsApp */
+    document.querySelectorAll('#rsvp [data-r]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var nom = $('#nom');
+        if(!nom.value.trim()){ nom.focus(); nom.style.borderColor = '#B3261E'; return; }
+        nom.style.borderColor = '';
+        var n = $('#num').value, si = b.getAttribute('data-r') === 'si';
+        var msg = si
+          ? 'Hola, soy ' + nom.value.trim() + '. Confirmo mi asistencia (' + n + (n==1?' persona':' personas') + ') a ' + I.evento + '.'
+          : 'Hola, soy ' + nom.value.trim() + '. Lamentablemente no podré asistir a ' + I.evento + '. ¡Gracias por la invitación!';
+        window.open('https://wa.me/' + I.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+      });
+    });
+  } catch(err){
+    $('#inv').innerHTML = '<section class="sec"><div class="wrap"><h2>Invitación</h2><p>Hubo un problema al cargar esta invitación.</p></div></section>';
+    if(window.console) console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
